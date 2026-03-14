@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function(){
 let score = 0
 let level = 1
 
-let targets = {1:5,2:8,3:14}
+let targets = {1:5,2:7,3:12}
 let times = {1:10,2:20,3:25}
 let timeLeft = times[level]
 
@@ -269,8 +269,6 @@ let photos = [
 "photo6.jpeg"
 ]
 
-/* captions for each polaroid (edit later with lyrics) */
-
 let captions = [
 
 ["હે મારા મન ગમતા સાથી રાણી ","રાધા જેવા લાગો છો "],
@@ -286,8 +284,6 @@ let captions = [
 ["હો કેવી રૂપાળી તારી આંખો છે લણિયાળી ","મારા મનના તમે મેના રાણી લાગો છો ❤️"]
 
 ]
-
-/* fixed positions so photos don't overlap */
 
 let positions = [
 
@@ -319,42 +315,130 @@ caption.innerHTML = `
 polaroid.appendChild(img)
 polaroid.appendChild(caption)
 
-/* spread photos across page */
-
 polaroid.style.left = positions[index].left
 polaroid.style.top = positions[index].top
-
-/* keep polaroid tilt */
 
 polaroid.style.transform =
 "rotate(" + (Math.random()*30 - 15) + "deg)"
 
 document.body.appendChild(polaroid)
 
-/* floating hearts on hover */
+})
 
-polaroid.addEventListener("mouseenter",function(){
-
-for(let i=0;i<5;i++){
-
-let heart = document.createElement("div")
-heart.classList.add("photo-heart")
-heart.innerHTML = "❤️"
-
-heart.style.left = (polaroid.offsetLeft + 80) + "px"
-heart.style.top = (polaroid.offsetTop + 60) + "px"
-
-document.body.appendChild(heart)
-
-setTimeout(()=>{heart.remove()},2000)
+setTimeout(showMovieQuestion,4000)
 
 }
 
+/* MOVIE QUESTION */
+
+function showMovieQuestion(){
+
+let box = document.createElement("div")
+
+box.classList.add("movie-question")
+
+box.innerHTML = `
+
+<h1>🍿 One Last Thing...</h1>
+
+<p>It's been a while since we watched a movie together.</p>
+
+<h2>Will you watch a movie with me again? 🎬</h2>
+
+<div class="movie-buttons">
+
+<button id="movieYes">Yes ❤️</button>
+<button id="movieNo">No</button>
+
+</div>
+
+`
+
+document.body.appendChild(box)
+
+let no = document.getElementById("movieNo")
+
+no.addEventListener("mouseover",function(){
+
+let x = Math.random()*window.innerWidth
+let y = Math.random()*window.innerHeight
+
+no.style.position="absolute"
+no.style.left=x+"px"
+no.style.top=y+"px"
+
 })
 
+let yes = document.getElementById("movieYes")
+
+yes.addEventListener("click",function(){
+openNetflix()
 })
 
 }
+
+/* NETFLIX MOVIE PAGE */
+
+function openNetflix(){
+
+document.body.innerHTML = `
+
+<h1 class="netflix-title">Choose Our Movie Night 🎬</h1>
+
+<div class="netflix-grid">
+
+<div class="movie-card">
+<img src="movie1.png">
+</div>
+
+<div class="movie-card">
+<img src="movie2.png">
+</div>
+
+<div class="movie-card">
+<img src="movie3.png">
+</div>
+
+<div class="movie-card">
+<img src="movie4.png">
+</div>
+
+<div class="movie-card">
+<img src="movie5.png">
+</div>
+
+</div>
+
+`
+
+let cards = document.querySelectorAll(".movie-card")
+
+cards.forEach(function(card){
+card.addEventListener("click", movieChosen)
+})
+
+}
+
+
+/* FINAL MESSAGE */
+function movieChosen(){
+
+document.body.innerHTML = `
+
+<div class="final-message">
+
+<h1>🎬 Movie Locked In ❤️</h1>
+
+<p>DM me the date when you're free. We'll watch this movie together for sure.</p>
+
+
+
+</div>
+
+`
+
+}
+
 
 /* FLOATING HEARTS */
 
